@@ -8,7 +8,7 @@ export const Accordions = [
   {
     id: 1,
     img: Shopping,
-    tagline: "Welcome to E-DUKA",
+    tagline: "Welcome to the marketplace",
     navigate: "Explore",
     url: "",
     name: "Product Name",

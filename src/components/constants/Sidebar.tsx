@@ -24,7 +24,7 @@ const Sidebar = () => {
           </div>
           {open && (
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold tracking-[0.16em] text-[#455230]">E-DUKA</p>
+              <p className="truncate text-sm font-semibold tracking-[0.16em] text-[#455230]">MARKETPLACE</p>
               <p className="text-[10px] uppercase tracking-[0.2em] text-[#9BA685]">Admin workspace</p>
             </div>
           )}
