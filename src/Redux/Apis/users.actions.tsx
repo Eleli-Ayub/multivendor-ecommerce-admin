@@ -49,6 +49,19 @@ export const RegistrationOfUser = async (formdata: any) => {
   return response.data;
 };
 
+export const registerMarketplaceUser = async (formdata: {
+  firstname: string;
+  middlename: string;
+  lastname: string;
+  email: string;
+  phone: string;
+  location: string;
+  password: string;
+}) => {
+  const response = await axiosService.post("/users/signup", formdata);
+  return response.data;
+};
+
 export const LogginOfUser = async (
   formdata: LoginPayload
 ): Promise<LoginResponse> => {

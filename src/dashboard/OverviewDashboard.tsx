@@ -1,20 +1,28 @@
 import { ArrowUpward, CategoryOutlined, GroupOutlined, Inventory2Outlined, MoreHoriz, ShoppingBagOutlined } from "@mui/icons-material";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { FetchProductsAsync } from "../Redux/slices/AdsSlice";
 import { getAllUsers } from "../Redux/slices/AuthSlice";
 import { AppDispatch } from "../Redux/store";
+import { FetchCategories } from "../Redux/Apis/category.actions";
+import { setCategories } from "../Redux/slices/CategoriesSlice";
+import CreateProductForm from "../components/dashboard/CreateProductForm";
+import CreateUserForm from "../components/dashboard/CreateUserForm";
 
 const OverviewDashboard = () => {
   const dispatch = useDispatch<AppDispatch>();
   const products = useSelector((state: any) => state.AllProducts.Products) || [];
   const users = useSelector((state: any) => state.auth.users) || [];
   const categories = useSelector((state: any) => state.categories.categories) || [];
+  const [activeCreateForm, setActiveCreateForm] = useState<"user" | "product" | null>(null);
 
   useEffect(() => {
     dispatch(FetchProductsAsync());
     dispatch(getAllUsers());
+    FetchCategories()
+      .then((response) => dispatch(setCategories(response.data.Data || [])))
+      .catch(() => undefined);
   }, [dispatch]);
 
   const approvedProducts = products.filter((product: any) => product.isapproved).length;
@@ -37,7 +45,7 @@ const OverviewDashboard = () => {
           <h1 className="mt-1 text-3xl font-semibold tracking-tight text-[#27301d]">Good morning, admin</h1>
           <p className="mt-2 text-sm text-[#76816b]">Here is what is happening across your marketplace today.</p>
         </div>
-        <Link to="/products" className="rounded-xl bg-[#637545] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-[#637545]/20 transition hover:bg-[#455230]">Manage products</Link>
+        <button type="button" onClick={() => setActiveCreateForm("product")} className="rounded-xl bg-[#637545] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-[#637545]/20 transition hover:bg-[#455230]">Add product</button>
       </div>
 
       <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -81,8 +89,8 @@ const OverviewDashboard = () => {
           <div className="flex items-start justify-between"><div><h2 className="text-lg font-semibold text-[#27301d]">Quick actions</h2><p className="mt-1 text-sm text-[#76816b]">Keep your store moving.</p></div><MoreHoriz className="text-[#9BA685]" /></div>
           <div className="mt-6 space-y-3">
             <Link to="/new-category" className="flex items-center justify-between rounded-2xl bg-[#f6f7f2] p-4 transition hover:bg-[#EBEBD8]"><span className="flex items-center gap-3 text-sm font-medium text-[#455230]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EBEBD8]"><CategoryOutlined fontSize="small" /></span>Add a category</span><span className="text-lg text-[#9BA685]">+</span></Link>
-            <Link to="/products" className="flex items-center justify-between rounded-2xl bg-[#f6f7f2] p-4 transition hover:bg-[#EBEBD8]"><span className="flex items-center gap-3 text-sm font-medium text-[#455230]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#dfe5d0]"><Inventory2Outlined fontSize="small" /></span>Review products</span><span className="text-[#9BA685]">→</span></Link>
-            <Link to="/users" className="flex items-center justify-between rounded-2xl bg-[#f6f7f2] p-4 transition hover:bg-[#EBEBD8]"><span className="flex items-center gap-3 text-sm font-medium text-[#455230]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f0f1e8]"><GroupOutlined fontSize="small" /></span>View users</span><span className="text-[#9BA685]">→</span></Link>
+            <button type="button" onClick={() => setActiveCreateForm("product")} className="flex w-full items-center justify-between rounded-2xl bg-[#f6f7f2] p-4 text-left transition hover:bg-[#EBEBD8]"><span className="flex items-center gap-3 text-sm font-medium text-[#455230]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#dfe5d0]"><Inventory2Outlined fontSize="small" /></span>Add a product</span><span className="text-lg text-[#9BA685]">+</span></button>
+            <button type="button" onClick={() => setActiveCreateForm("user")} className="flex w-full items-center justify-between rounded-2xl bg-[#f6f7f2] p-4 text-left transition hover:bg-[#EBEBD8]"><span className="flex items-center gap-3 text-sm font-medium text-[#455230]"><span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f0f1e8]"><GroupOutlined fontSize="small" /></span>Add a user</span><span className="text-lg text-[#9BA685]">+</span></button>
           </div>
         </section>
       </div>
@@ -100,6 +108,8 @@ const OverviewDashboard = () => {
           {!products.length && <p className="px-6 py-10 text-center text-sm text-[#76816b]">No products yet.</p>}
         </div>
       </section>
+      {activeCreateForm === "user" && <CreateUserForm onClose={() => setActiveCreateForm(null)} onCreated={() => dispatch(getAllUsers())} />}
+      {activeCreateForm === "product" && <CreateProductForm onClose={() => setActiveCreateForm(null)} onCreated={() => dispatch(FetchProductsAsync())} />}
     </div>
   );
 };

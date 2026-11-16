@@ -1,6 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Links } from "../../Data/links";
 import close from "../../assets/close.png";
 import menu from "../../assets/menu.png";
 import logo from "../../assets/logo.png";
@@ -27,10 +26,6 @@ const Navbar: React.FC = () => {
     const location = useLocation();
 
     const openMenu = Boolean(anchorEl);
-
-    const activePath = useMemo(() => location.pathname, [location.pathname]);
-
-
 
     const loadAdminFromStorage = () => {
         const storedAdmin = localStorage.getItem("admin");
@@ -102,26 +97,6 @@ const Navbar: React.FC = () => {
                 </Link>
 
                 <div className="hidden items-center gap-8 sm:flex">
-                    <ul className="flex list-none flex-row gap-8">
-                        {Links.map((nav) => {
-                            const isActive = activePath === nav.url;
-
-                            return (
-                                <li key={nav.name}>
-                                    <Link
-                                        to={nav.url}
-                                        className={`text-[18px] font-medium capitalize transition ${isActive
-                                            ? "text-primary-olive"
-                                            : "text-black hover:text-primary-olive"
-                                            }`}
-                                    >
-                                        {nav.name}
-                                    </Link>
-                                </li>
-                            );
-                        })}
-                    </ul>
-
                     {user ? (
                         <div className="flex items-center gap-3">
                             <IconButton
@@ -204,25 +179,6 @@ const Navbar: React.FC = () => {
                             }`}
                     >
                         <div className="flex w-full flex-col gap-4">
-                            <ul className="flex list-none flex-col gap-4">
-                                {Links.map((nav) => {
-                                    const isActive = activePath === nav.url;
-
-                                    return (
-                                        <li key={nav.name}>
-                                            <Link
-                                                to={nav.url}
-                                                className={`text-[16px] font-medium capitalize ${isActive ? "text-primary-olive" : "text-black"
-                                                    }`}
-                                                onClick={() => setToggle(false)}
-                                            >
-                                                {nav.name}
-                                            </Link>
-                                        </li>
-                                    );
-                                })}
-                            </ul>
-
                             {user ? (
                                 <div className="mt-2 flex flex-col gap-3 border-t pt-4">
                                     <div className="text-sm font-medium text-gray-700">
