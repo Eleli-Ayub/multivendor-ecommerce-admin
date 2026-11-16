@@ -245,7 +245,7 @@ const ProductsTable: React.FC<ProductTableProps> = ({ Products, Ads }) => {
             render: (_text: any, record: any) => (
                 <div className="flex mr-2 gap-3">
                     <Visibility
-                        className="text-primary-orange"
+                        className="text-primary-olive"
                         onClick={() => navigate(`/details/${record.producttid}`)}
                     />
                 </div>

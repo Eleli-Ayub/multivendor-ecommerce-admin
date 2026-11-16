@@ -60,10 +60,10 @@ const ProductInfo = () => {
                         <div className="flex flex-col gap-2 md:flex-row md:gap-5">
                             <span>Posted on: {product?.dateadded}</span>
                             <span>
-                                Category: <i className="text-primary-orange">{product?.category}</i>
+                                Category: <i className="text-primary-olive">{product?.category}</i>
                             </span>
                             <span>
-                                Brand: <i className="text-primary-orange">{product?.brand}</i>{' '}
+                                Brand: <i className="text-primary-olive">{product?.brand}</i>{' '}
                             </span>
                         </div>
                     </div>
@@ -89,7 +89,7 @@ const ProductInfo = () => {
                                             className={
                                                 'h-16 w-16 object-cover rounded-md bg-gray-100 cursor-pointer' +
                                                 (index === selectedImageIndex
-                                                    ? ' border-2 border-secondary-orange'
+                                                    ? ' border-2 border-secondary-olive'
                                                     : '')
                                             }
                                             alt=""
@@ -106,7 +106,7 @@ const ProductInfo = () => {
                     <div className="flex flex-col">
                         <div>
                             {' '}
-                            <p className="text-2xl font-bold text-secondary-orange">
+                            <p className="text-2xl font-bold text-secondary-olive">
                                 {' '}
                                 Price: Ksh :{product?.productprice}
                             </p>
@@ -123,16 +123,16 @@ const ProductInfo = () => {
 
                     <div className="flex gap-5 items-center">
                         <div>
-                            <Favorite className="text-secondary-orange font-bold  animate-pulse" />
+                            <Favorite className="text-secondary-olive font-bold  animate-pulse" />
                             <span className="text-gray-500">20</span>
                         </div>
 
                         <div>
-                            <Reviews className="text-primary-orange font-bold " />
+                            <Reviews className="text-primary-olive font-bold " />
                             <span className="text-gray-500">20</span>
                         </div>
                         <div>
-                            <Rating className="text-secondary-orange font-bold  " />
+                            <Rating className="text-secondary-olive font-bold  " />
                             <span></span>
                         </div>
                     </div>

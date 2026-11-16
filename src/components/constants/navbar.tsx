@@ -111,8 +111,8 @@ const Navbar: React.FC = () => {
                                     <Link
                                         to={nav.url}
                                         className={`text-[18px] font-medium capitalize transition ${isActive
-                                            ? "text-primary-orange"
-                                            : "text-black hover:text-primary-orange"
+                                            ? "text-primary-olive"
+                                            : "text-black hover:text-primary-olive"
                                             }`}
                                     >
                                         {nav.name}
@@ -175,7 +175,7 @@ const Navbar: React.FC = () => {
                         </div>
                     ) : (
                         <button
-                            className="rounded bg-primary-orange px-4 py-2 text-white transition hover:bg-secondary-orange"
+                            className="rounded bg-primary-olive px-4 py-2 text-white transition hover:bg-secondary-olive"
                             onClick={() => navigate("/login")}
                         >
                             Sign in
@@ -212,7 +212,7 @@ const Navbar: React.FC = () => {
                                         <li key={nav.name}>
                                             <Link
                                                 to={nav.url}
-                                                className={`text-[16px] font-medium capitalize ${isActive ? "text-primary-orange" : "text-black"
+                                                className={`text-[16px] font-medium capitalize ${isActive ? "text-primary-olive" : "text-black"
                                                     }`}
                                                 onClick={() => setToggle(false)}
                                             >
@@ -250,7 +250,7 @@ const Navbar: React.FC = () => {
                                     </button>
 
                                     <button
-                                        className="rounded bg-primary-orange px-4 py-2 text-left text-sm text-white hover:bg-secondary-orange"
+                                        className="rounded bg-primary-olive px-4 py-2 text-left text-sm text-white hover:bg-secondary-olive"
                                         onClick={handleLogout}
                                     >
                                         Logout
@@ -258,7 +258,7 @@ const Navbar: React.FC = () => {
                                 </div>
                             ) : (
                                 <button
-                                    className="mt-2 rounded bg-primary-orange px-4 py-2 text-white hover:bg-secondary-orange"
+                                    className="mt-2 rounded bg-primary-olive px-4 py-2 text-white hover:bg-secondary-olive"
                                     onClick={() => {
                                         setToggle(false);
                                         navigate("/login");

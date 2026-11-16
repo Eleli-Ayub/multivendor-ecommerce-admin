@@ -101,7 +101,7 @@ const EditSubcategoryForm: React.FC<AppProps> = ({
                                 name="parentcategory"
                                 value={formData.parentcategory}
                                 onChange={handleInputChange}
-                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-orange"
+                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-olive"
                                 required
                             >
                                 <option value="">Select Category</option>
@@ -128,7 +128,7 @@ const EditSubcategoryForm: React.FC<AppProps> = ({
                                 name="subcategoryname"
                                 value={formData.subcategoryname}
                                 onChange={handleInputChange}
-                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-orange"
+                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-olive"
                                 placeholder="Enter Subcategory Name"
                                 required
                             />
@@ -136,7 +136,7 @@ const EditSubcategoryForm: React.FC<AppProps> = ({
                         <div className="flex justify-center mt-6">
                             <button
                                 type="submit"
-                                className="bg-primary-orange px-4 py-2 text-white rounded-xl w-full hover:bg-secondary-orange focus:outline-none"
+                                className="bg-primary-olive px-4 py-2 text-white rounded-xl w-full hover:bg-secondary-olive focus:outline-none"
                             >
                                 Submit
                             </button>

@@ -129,7 +129,7 @@ const VendorsPage: React.FC = () => {
                                             {vendor.is_approved && !vendor.is_deactivated_vendor_only && (
                                                 <button
                                                     onClick={() => setRejectModal({ id: vendor.id, type: 'deactivate' })}
-                                                    className="text-xs bg-orange-600 text-white px-3 py-1 rounded hover:bg-orange-700"
+                                                    className="text-xs bg-olive-600 text-white px-3 py-1 rounded hover:bg-olive-700"
                                                 >
                                                     Deactivate
                                                 </button>

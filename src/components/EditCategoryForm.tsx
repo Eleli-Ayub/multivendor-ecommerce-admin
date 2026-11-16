@@ -67,7 +67,7 @@ const EditCategoryForm: React.FC<AppProps> = ({ id, setIsEditing, categoryName }
                                 name="categoryname"
                                 value={formData.categoryname}
                                 onChange={handleInputChange}
-                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-orange"
+                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-olive"
                                 placeholder="Enter Category Name"
                                 required
                             />
@@ -85,7 +85,7 @@ const EditCategoryForm: React.FC<AppProps> = ({ id, setIsEditing, categoryName }
                                 name="categoryimage"
                                 value={formData.categoryimage}
                                 onChange={handleInputChange}
-                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-orange hidden"
+                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-olive hidden"
                                 placeholder="Enter Category Image URL"
                                 // required
                             />
@@ -93,7 +93,7 @@ const EditCategoryForm: React.FC<AppProps> = ({ id, setIsEditing, categoryName }
                         <div className="flex justify-center mt-10">
                             <button
                                 type="submit"
-                                className="bg-primary-orange px-4 py-2 text-white rounded-xl w-full hover:bg-secondary-orange focus:outline-none"
+                                className="bg-primary-olive px-4 py-2 text-white rounded-xl w-full hover:bg-secondary-olive focus:outline-none"
                             >
                                 Submit
                             </button>

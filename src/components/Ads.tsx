@@ -24,7 +24,7 @@ const Products = () => {
     const calculatePercentage = (count: any) => (products.length ? (count.length / products.length) * 100 : 0);
 
     const stats = [
-        { name: 'Total', data: products, color: 'primary-orange' },
+        { name: 'Total', data: products, color: 'primary-olive' },
         {
             name: 'Approved',
             data: products.filter((product: any) => product.isapproved),
@@ -33,7 +33,7 @@ const Products = () => {
         {
             name: 'Pending',
             data: products.filter((product: any) => !product.isapproved),
-            color: 'orange-400',
+            color: 'olive-400',
         },
         {
             name: 'Declined',

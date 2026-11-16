@@ -42,7 +42,7 @@ const ListSubcategories: React.FC<AppProps> = ({
                 return (
                     <div className="flex mr-2 gap-3">
                         {/* <Visibility
-                            className="text-primary-orange  "
+                            className="text-primary-olive  "
                             onClick={() => {
                                 console.log('clicked categoriers');
                             }}

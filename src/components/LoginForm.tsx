@@ -74,7 +74,7 @@ const LoginForm: React.FC = () => {
               name="email"
               value={formData.email}
               onChange={handleChange}
-              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-orange h-12"
+              className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-olive h-12"
               placeholder="Enter your email address"
             />
           </div>
@@ -93,7 +93,7 @@ const LoginForm: React.FC = () => {
               name="password"
               value={formData.password}
               onChange={handleChange}
-              className="w-full px-3 py-2 pr-10 border rounded-lg focus:outline-none focus:border-primary-orange h-12"
+              className="w-full px-3 py-2 pr-10 border rounded-lg focus:outline-none focus:border-primary-olive h-12"
               placeholder="Enter password"
             />
 
@@ -108,7 +108,7 @@ const LoginForm: React.FC = () => {
 
           <button
             type="submit"
-            className="bg-primary-orange text-white py-2 px-4 rounded-xl hover:bg-secondary-orange transition duration-300 w-full"
+            className="bg-primary-olive text-white py-2 px-4 rounded-xl hover:bg-secondary-olive transition duration-300 w-full"
           >
             Submit
           </button>

@@ -90,7 +90,7 @@ const UsersTable: React.FC<UserProps> = ({ users }) => {
             className="flex mr-2 gap-3"
             onClick={() => navigate(`/users/${record.userid}`)}
           >
-            <Visibility className="text-primary-orange" />
+            <Visibility className="text-primary-olive" />
             <Edit className="text-green-500" />
             <Delete className="text-red-600" />
           </div>

@@ -55,7 +55,7 @@ const Users = () => {
                                 <div className="relative">
                                     <div className="w-full bg-gray-200 rounded-sm   h-[10px]">
                                         <div
-                                            className="bg-primary-orange h-full rounded-sm"
+                                            className="bg-primary-olive h-full rounded-sm"
                                             style={{ width: `${totalPercentage}%` }}
                                         ></div>
                                     </div>
@@ -79,7 +79,7 @@ const Users = () => {
                                 <div className="relative">
                                     <div className="w-full bg-gray-200 rounded-sm   h-[10px]">
                                         <div
-                                            className="bg-orange-400  h-full rounded-sm"
+                                            className="bg-olive-400  h-full rounded-sm"
                                             style={{ width: `${pendingPercentage}%` }}
                                         ></div>
                                     </div>
@@ -128,14 +128,14 @@ const Users = () => {
                     <Skeleton loading={isLoading}>
                         <div className="flex cusrsor-pointer justify-center gap-5 lg:justify-between items-center mb-4">
                             <h1 className="text-2xl font-semibold">Users Overview</h1>
-                            {/* <button className="bg-primary-orange text-white px-2 rounded p-1">
+                            {/* <button className="bg-primary-olive text-white px-2 rounded p-1">
               Add User
             </button> */}
                         </div>
                         <div className="flex gap-5 flex-wrap items-center justify-center lg:justify-normal">
                             {/* Total Ads */}
                             <div
-                                className="p-4 rounded h-[100px]  w-[30vw] lg:w-[220px] shadow-custom flex items-center cusrsor-pointer justify-between bg-orange-200 text-white  "
+                                className="p-4 rounded h-[100px]  w-[30vw] lg:w-[220px] shadow-custom flex items-center cusrsor-pointer justify-between bg-olive-200 text-white  "
                                 onClick={() => setfilterdUsers(allUsers)}
                             >
                                 <People className="text-white" />
@@ -149,7 +149,7 @@ const Users = () => {
 
                             {/* Approved Ads */}
                             <div
-                                className="p-4 rounded h-[100px]  w-[30vw] lg:w-[220px] shadow-custom flex items-center cusrsor-pointer justify-between bg-orange-300 text-white "
+                                className="p-4 rounded h-[100px]  w-[30vw] lg:w-[220px] shadow-custom flex items-center cusrsor-pointer justify-between bg-olive-300 text-white "
                                 onClick={() => setfilterdUsers(approvedUsers)}
                             >
                                 <TbActivityHeartbeat size="32" className="text-white" />
@@ -161,7 +161,7 @@ const Users = () => {
                                 </div>
                             </div>
                             <div
-                                className="p-4 rounded h-[100px]  w-[30vw] lg:w-[220px] shadow-custom flex items-center cusrsor-pointer justify-between bg-orange-400 text-white "
+                                className="p-4 rounded h-[100px]  w-[30vw] lg:w-[220px] shadow-custom flex items-center cusrsor-pointer justify-between bg-olive-400 text-white "
                                 onClick={() => setfilterdUsers(pendingUsers)}
                             >
                                 <Pending className="text-white" />
@@ -175,7 +175,7 @@ const Users = () => {
 
                             {/* Pending Ads */}
                             <div
-                                className="p-4 rounded h-[100px]  w-[30vw] lg:w-[220px] shadow-custom flex items-center cusrsor-pointer justify-between bg-orange-600 text-white "
+                                className="p-4 rounded h-[100px]  w-[30vw] lg:w-[220px] shadow-custom flex items-center cusrsor-pointer justify-between bg-olive-600 text-white "
                                 onClick={() => setfilterdUsers(basicPlanUsers)}
                             >
                                 <Money className="text-white" />
@@ -189,7 +189,7 @@ const Users = () => {
 
                             {/* Declined Ads */}
                             <div
-                                className="p-4 rounded h-[100px]  w-[30vw] lg:w-[220px] shadow-custom flex items-center cusrsor-pointer justify-between bg-orange-700 text-white "
+                                className="p-4 rounded h-[100px]  w-[30vw] lg:w-[220px] shadow-custom flex items-center cusrsor-pointer justify-between bg-olive-700 text-white "
                                 onClick={() => setfilterdUsers(standardPlanUsers)}
                             >
                                 <Money className="text-white" />
@@ -203,7 +203,7 @@ const Users = () => {
 
                             {/* Closed Ads */}
                             <div
-                                className="p-4 rounded h-[100px]  w-[30vw] lg:w-[220px] shadow-custom flex items-center cusrsor-pointer justify-between bg-orange-800 text-white "
+                                className="p-4 rounded h-[100px]  w-[30vw] lg:w-[220px] shadow-custom flex items-center cusrsor-pointer justify-between bg-olive-800 text-white "
                                 onClick={() => setfilterdUsers(premiumPlanUsers)}
                             >
                                 <MoneySharp className="text-white" />

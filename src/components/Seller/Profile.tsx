@@ -88,7 +88,7 @@ const Profile = () => {
                         <div className="flex flex-col sm:items-start sm:pl-4 text-gray-100">
                             <p className="mb-2">
                                 Name:{' '}
-                                <span className="capitalize font-bold text-secondary-orange">
+                                <span className="capitalize font-bold text-secondary-olive">
                                     {`${theSeller?.firstname} ${theSeller?.middlename} ${theSeller?.lastname}`}
                                 </span>
                             </p>

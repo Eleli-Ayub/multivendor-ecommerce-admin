@@ -55,7 +55,7 @@ const Dashboard = () => {
                 <div className="relative">
                   <div className="w-full bg-gray-200 rounded-sm h-[10px]">
                     <div
-                      className="bg-primary-orange h-full rounded-sm"
+                      className="bg-primary-olive h-full rounded-sm"
                       style={{ width: `${totalPercentage}%` }}
                     ></div>
                   </div>
@@ -83,7 +83,7 @@ const Dashboard = () => {
                 <div className="relative">
                   <div className="w-full bg-gray-200 rounded-sm h-[10px]">
                     <div
-                      className="bg-orange-400  h-full rounded-sm"
+                      className="bg-olive-400  h-full rounded-sm"
                       style={{ width: `${pendingPercentage}%` }}
                     ></div>
                   </div>
@@ -127,7 +127,7 @@ const Dashboard = () => {
             {/* Total Products */}
             <Skeleton loading={isLoading} active paragraph={{ rows: 2 }}>
               <div
-                className="p-4 rounded h-[100px] w-[220px]  shadow-custom flex items-center justify-between bg-primary-orange text-white cursor-pointer"
+                className="p-4 rounded h-[100px] w-[220px]  shadow-custom flex items-center justify-between bg-primary-olive text-white cursor-pointer"
                 onClick={() => {
                   setfilteredAds(products);
                 }}
@@ -163,7 +163,7 @@ const Dashboard = () => {
             {/* Pending Products */}
             <Skeleton loading={isLoading} active paragraph={{ rows: 2 }}>
               <div
-                className=" p-4 rounded h-[100px] w-[220px] shadow-custom  flex items-center justify-between text-white bg-orange-400 cursor-pointer"
+                className=" p-4 rounded h-[100px] w-[220px] shadow-custom  flex items-center justify-between text-white bg-olive-400 cursor-pointer"
                 onClick={() => {
                   setfilteredAds(pendingAdsCount);
                 }}

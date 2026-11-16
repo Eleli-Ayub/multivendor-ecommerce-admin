@@ -117,7 +117,7 @@ const RegisterForm: React.FC = ({}) => {
                                 name="adminname"
                                 value={formData.adminname}
                                 onChange={handleChange}
-                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-orange"
+                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-olive"
                                 placeholder="Enter your First Name"
                             />
                         </div>
@@ -135,7 +135,7 @@ const RegisterForm: React.FC = ({}) => {
                                 name="email"
                                 value={formData.email}
                                 onChange={handleChange}
-                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-orange"
+                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-olive"
                                 placeholder="Enter your Email Address"
                             />
                         </div>
@@ -152,7 +152,7 @@ const RegisterForm: React.FC = ({}) => {
                                 name="cell"
                                 value={formData.cell}
                                 onChange={handleChange}
-                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-orange"
+                                className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-olive"
                                 placeholder="Enter your cell Number"
                             />
                         </div>
@@ -191,7 +191,7 @@ const RegisterForm: React.FC = ({}) => {
                                     name="password"
                                     value={formData.password}
                                     onChange={handleChange}
-                                    className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-orange"
+                                    className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-olive"
                                     placeholder={`Enter password `}
                                 />
                                 <button
@@ -222,7 +222,7 @@ const RegisterForm: React.FC = ({}) => {
                                     name="confirmPassword"
                                     value={formData.confirmPassword}
                                     onChange={handleChange}
-                                    className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-orange"
+                                    className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-olive"
                                     placeholder={`confirm your password `}
                                 />
                                 <button
@@ -241,7 +241,7 @@ const RegisterForm: React.FC = ({}) => {
                                 console.log('Submit button clicked');
                             }}
                             type="submit"
-                            className="bg-primary-orange text-white py-2 px-4 rounded-xl hover:bg-secondary-orange transition duration-300 w-full"
+                            className="bg-primary-olive text-white py-2 px-4 rounded-xl hover:bg-secondary-olive transition duration-300 w-full"
                         >
                             Submit
                         </button>

@@ -4,14 +4,24 @@ export default {
     theme: {
         extend: {
             colors: {
-                'primary-orange': {
+                'primary-olive': {
                     DEFAULT: '#637545',
                 },
-                'secondary-orange': {
+                'secondary-olive': {
                     DEFAULT: '#455230',
                 },
-                'tertiary-orange': {
+                'tertiary-olive': {
                     DEFAULT: '#9BA685',
+                },
+                olive: {
+                    100: '#f0f1e8',
+                    200: '#EBEBD8',
+                    300: '#dfe5d0',
+                    400: '#9BA685',
+                    500: '#637545',
+                    600: '#455230',
+                    700: '#455230',
+                    800: '#455230',
                 },
                 black: {
                     DEFAULT: '#000000',

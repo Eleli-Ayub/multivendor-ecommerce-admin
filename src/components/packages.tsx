@@ -48,7 +48,7 @@ const Packages = () => {
             render: (_text: any, record: any) => (
                 <div className="flex mr-2 gap-3">
                     <Visibility
-                        className="text-primary-orange"
+                        className="text-primary-olive"
                         onClick={() => navigate(`/details/${record.package_id}`)}
                     />
                     <Edit
@@ -70,7 +70,7 @@ const Packages = () => {
     return (
         <div className="mt-20">
             <button
-                className="bg-primary-orange hover:secondary-orange px-2 py-3 rounded text-white"
+                className="bg-primary-olive hover:secondary-olive px-2 py-3 rounded text-white"
                 onClick={() => {
                     settoggle(!toggle);
                 }}

@@ -4,6 +4,8 @@ import { IconButton } from '@mui/material';
 import { Link } from 'react-router-dom';
 
 const Footer = () => {
+    const currentYear = new Date().getFullYear();
+
     return (
         <div className=" w-full relative">
             <div
@@ -156,7 +158,7 @@ const Footer = () => {
 
                 <div style={{ borderTop: ' solid 2px #637545' }} className="w-full">
                     <p className="text-center text-white py-2 mt-2">
-                        © ELELI 2026 || All Rights Reserved
+                        © ELELI {currentYear} || All Rights Reserved
                     </p>
                 </div>
             </div>

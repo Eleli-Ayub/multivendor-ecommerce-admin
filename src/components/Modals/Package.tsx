@@ -129,13 +129,13 @@ const Package: React.FC<AppProps> = ({
                     </div>
                     <div className="flex items-center justify-between">
                         <button
-                            className="bg-primary-orange hover:bg-secondary-orange text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                            className="bg-primary-olive hover:bg-secondary-olive text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
                             type="submit"
                         >
                             {selectedPackage ? ' Edit Package' : ' Create Package'}
                         </button>
                         <button
-                            className="hover:bg-primary-orange bg-secondary-orange text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                            className="hover:bg-primary-olive bg-secondary-olive text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
                             onClick={async () => {
                                 settoggle(false);
                                 console.log('Before setting to null:', selectedPackage);

@@ -3,19 +3,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Keep legacy utility names aligned with the olive product palette. */
-@layer utilities {
-  .bg-orange-100 { background-color: #f0f1e8 !important; }
-  .bg-orange-200 { background-color: #EBEBD8 !important; }
-  .bg-orange-300 { background-color: #dfe5d0 !important; }
-  .bg-orange-400 { background-color: #9BA685 !important; }
-  .bg-orange-500 { background-color: #637545 !important; }
-  .bg-orange-600, .bg-orange-700, .bg-orange-800 { background-color: #455230 !important; }
-  .text-orange-400, .text-orange-500, .text-orange-600 { color: #637545 !important; }
-  .text-orange-800 { color: #455230 !important; }
-  .hover\:bg-orange-700:hover { background-color: #455230 !important; }
-}
-
 * {
   padding: 0;
   font-family: "Poppins", sans-serif;

@@ -162,7 +162,7 @@ const Adverts = () => {
       render: (text: any, record: any) => (
         <div className="flex mr-2 gap-3">
           <Visibility
-            className="text-primary-orange"
+            className="text-primary-olive"
             onClick={() => {
               navigate(`/promoted/${record.advertid}`), console.log(text);
             }}
@@ -184,7 +184,7 @@ const Adverts = () => {
         <h2 className="text-base font-semibold text-center">Promoted products</h2>
         <div className="flex flex-col">
           <button
-            className="bg-primary-orange w-[200px] hover:bg-secondary-orange px-4 py-3 rounded text-white"
+            className="bg-primary-olive w-[200px] hover:bg-secondary-olive px-4 py-3 rounded text-white"
             onClick={() => settoggle(!toggle)}
           >
             Create promoted product

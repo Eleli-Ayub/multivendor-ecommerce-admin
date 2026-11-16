@@ -149,7 +149,7 @@ const AdvertsModal: React.FC<AppProps> = ({ settoggle }) => {
           </label>
           <select
             id="adcategory"
-            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-orange"
+            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-olive"
             value={formData.adcategory}
             onChange={(e) =>
               setFormData((prevData) => ({
@@ -169,13 +169,13 @@ const AdvertsModal: React.FC<AppProps> = ({ settoggle }) => {
         </div>
         <div className="flex items-center justify-between">
           <button
-            className="bg-primary-orange hover:bg-secondary-orange text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+            className="bg-primary-olive hover:bg-secondary-olive text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
             type="submit"
           >
             Create promoted product
           </button>
           <button
-            className="hover:bg-primary-orange bg-secondary-orange text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+            className="hover:bg-primary-olive bg-secondary-olive text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
             onClick={() => {
               settoggle(false);
             }}

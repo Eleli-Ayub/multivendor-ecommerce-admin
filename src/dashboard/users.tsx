@@ -171,7 +171,7 @@ const UsersDashboard: React.FC = () => {
                                     <img
                                         src={user?.userimage}
                                         alt=""
-                                        className="w-[90px] h-[90px] rounded-full border border-primary-orange object-cover object-top "
+                                        className="w-[90px] h-[90px] rounded-full border border-primary-olive object-cover object-top "
                                     />
                                     <p className="text-base font-semibold line-clamp-1">
                                         {user?.firstname} {user?.lastname}
