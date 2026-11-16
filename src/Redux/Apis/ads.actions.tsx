@@ -90,6 +90,6 @@ export const RestoreProduct = async (id: string): Promise<any> => {
 
 export const fetchSellersProduct = async (id: any) => {
     // Your API call using Axios
-    const response = await axiosService.get(`/products/getads/singleuserads?id=${id}`);
+    const response = await axiosService.get(`/products/getproducts/singleuserproducts?id=${id}`);
     return response;
 };

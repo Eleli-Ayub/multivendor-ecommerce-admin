@@ -1,20 +1,18 @@
 import Sidebar from "../components/constants/Sidebar";
-import Ads from "../components/Ads";
+import Products from "../components/Ads";
 import { useEffect } from "react";
 const admin = localStorage.getItem("admin");
 
-const AdsPage = () => {
+const ProductsPage = () => {
   useEffect(() => {}, [admin]);
   return (
-    <div className="flex pt-20 bg-gray-200">
-      <div>
-        <Sidebar />
-      </div>
-      <div className="flex-1 p-5 mx-auto my-body">
-        <Ads />
+    <div className="admin-shell flex">
+      <Sidebar />
+      <div className="admin-content">
+        <Products />
       </div>
     </div>
   );
 };
 
-export default AdsPage;
+export default ProductsPage;

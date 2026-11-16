@@ -27,9 +27,9 @@ export interface User {
   location: string;
   noofproducts: number;
   packagetype: string;
-  activeads: number;
-  inactiveads: number;
-  deletedads: number;
+  activeproducts: number;
+  inactiveproducts: number;
+  deletedproducts: number;
   usertype: string;
   isapproved: boolean;
   totallikes: number;

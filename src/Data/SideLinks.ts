@@ -1,5 +1,5 @@
 import { RxDashboard } from "react-icons/rx";
-import { FcAdvertising } from "react-icons/fc";
+import { FiPackage } from "react-icons/fi";
 import { BsPeopleFill } from "react-icons/bs";
 import { TbCategory } from "react-icons/tb";
 import { MdPayment } from "react-icons/md";
@@ -14,9 +14,9 @@ export const AdminSideLinks = [
     icon: RxDashboard,
   },
   {
-    name: "Ads",
-    url: "/ads",
-    icon: FcAdvertising,
+    name: "Products",
+    url: "/products",
+    icon: FiPackage,
   },
   {
     name: "Users",
@@ -29,8 +29,8 @@ export const AdminSideLinks = [
     icon: TbCategory,
   },
   {
-    name: "Main Ads",
-    url: "/main_ads",
+    name: "Promoted Products",
+    url: "/promoted-products",
     icon: TbCategory,
   },
 

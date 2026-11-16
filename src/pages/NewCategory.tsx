@@ -4,11 +4,9 @@ import CategoryForm from "../components/categoryForm";
 
 const Users = () => {
   return (
-    <div className="flex pt-20">
-      <div>
-        <Sidebar />
-      </div>
-      <div className="flex-1 p-5 mx-auto">
+    <div className="admin-shell flex">
+      <Sidebar />
+      <div className="admin-content">
         <CategoryForm />
       </div>
     </div>

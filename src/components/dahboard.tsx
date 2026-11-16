@@ -13,17 +13,17 @@ import {
 import Loader from "./constants/loader";
 
 const Dashboard = () => {
-  const Ads = useSelector((state: any) => state.AllAds.Ads);
-  const isLoading = useSelector((state: any) => state.AllAds.isLoading);
+  const Products = useSelector((state: any) => state.AllProducts.Products);
+  const isLoading = useSelector((state: any) => state.AllProducts.isLoading);
 
-  const ads = Ads || [];
-  const totalAdsCount = ads.length;
-  const approvedAdsCount = ads.filter((ad: any) => ad.isapproved).length;
-  const pendingAdsCount = ads.filter((ad: any) => !ad.isapproved).length;
-  const declinedAdsCount = ads.filter((ad: any) => !ad.isActive).length;
-  const closedAdsCount = ads.filter((ad: any) => !ad.isactive).length;
+  const products = Products || [];
+  const totalAdsCount = products.length;
+  const approvedAdsCount = products.filter((product: any) => product.isapproved).length;
+  const pendingAdsCount = products.filter((product: any) => !product.isapproved).length;
+  const declinedAdsCount = products.filter((product: any) => !product.isActive).length;
+  const closedAdsCount = products.filter((product: any) => !product.isactive).length;
 
-  const [filteredAds, setfilteredAds] = useState(ads);
+  const [filteredAds, setfilteredAds] = useState(products);
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
@@ -31,14 +31,14 @@ const Dashboard = () => {
   }, [dispatch]);
 
   useEffect(() => {
-    setfilteredAds(ads);
-  }, [ads]);
+    setfilteredAds(products);
+  }, [products]);
 
-  const totalPercentage = (totalAdsCount / ads.length) * 100;
-  const approvedPercentage = (approvedAdsCount / ads.length) * 100;
-  const pendingPercentage = (pendingAdsCount / ads.length) * 100;
-  const closedPercentage = (closedAdsCount / ads.length) * 100;
-  const declinedPercentage = (declinedAdsCount / ads.length) * 100;
+  const totalPercentage = (totalAdsCount / products.length) * 100;
+  const approvedPercentage = (approvedAdsCount / products.length) * 100;
+  const pendingPercentage = (pendingAdsCount / products.length) * 100;
+  const closedPercentage = (closedAdsCount / products.length) * 100;
+  const declinedPercentage = (declinedAdsCount / products.length) * 100;
 
   return (
     <div className="flex flex-col mx-auto p-3 flex-wrap overflow-x-scroll w-full ">
@@ -46,7 +46,7 @@ const Dashboard = () => {
       <div className="flex gap-4 flex-wrap lg:flex-nowrap">
         {/* Statistics Card */}
         <Card className="w-full lg:w-[60%] h-auto rounded-[20px] shadow-sm bg-[#FFFFFF]">
-          <h1 className="text-2xl font-semibold text-center">Ad's Stats</h1>
+          <h1 className="text-2xl font-semibold text-center">Product's Stats</h1>
 
           <div className="flex flex-col mx-auto gap-6 max-w-xl px-5 pb-5 mt-5">
             <Skeleton loading={isLoading} active paragraph={{ rows: 1 }}>
@@ -124,12 +124,12 @@ const Dashboard = () => {
         {/* Charts Card */}
         <Card className="rounded-[20px] shadow-sm bg-white">
           <div className="flex gap-5 flex-wrap items-center justify-center lg:justify-normal ">
-            {/* Total Ads */}
+            {/* Total Products */}
             <Skeleton loading={isLoading} active paragraph={{ rows: 2 }}>
               <div
                 className="p-4 rounded h-[100px] w-[220px]  shadow-custom flex items-center justify-between bg-primary-orange text-white cursor-pointer"
                 onClick={() => {
-                  setfilteredAds(ads);
+                  setfilteredAds(products);
                 }}
               >
                 <LibraryAdd className="text-white" />
@@ -137,12 +137,12 @@ const Dashboard = () => {
                   <h1 className="text-2xl font-semibold text-white">
                     {totalAdsCount}
                   </h1>
-                  <p className="text-sm">Total Ads</p>
+                  <p className="text-sm">Total Products</p>
                 </div>
               </div>
             </Skeleton>
 
-            {/* Approved Ads */}
+            {/* Approved Products */}
             <Skeleton loading={isLoading} active paragraph={{ rows: 2 }}>
               <div
                 className="p-4 rounded h-[100px] w-[220px] shadow-custom  flex items-center justify-between text-white bg-green-500 cursor-pointer"
@@ -155,12 +155,12 @@ const Dashboard = () => {
                   <h1 className="text-2xl font-semibold ">
                     {approvedAdsCount}
                   </h1>
-                  <p className="text-sm">Approved Ads</p>
+                  <p className="text-sm">Approved Products</p>
                 </div>
               </div>
             </Skeleton>
 
-            {/* Pending Ads */}
+            {/* Pending Products */}
             <Skeleton loading={isLoading} active paragraph={{ rows: 2 }}>
               <div
                 className=" p-4 rounded h-[100px] w-[220px] shadow-custom  flex items-center justify-between text-white bg-orange-400 cursor-pointer"
@@ -172,12 +172,12 @@ const Dashboard = () => {
                 <div>
                   {" "}
                   <h1 className="text-2xl font-semibold ">{pendingAdsCount}</h1>
-                  <p className="text-sm">Pending Ads</p>
+                  <p className="text-sm">Pending Products</p>
                 </div>
               </div>
             </Skeleton>
 
-            {/* Declined Ads */}
+            {/* Declined Products */}
             <Skeleton loading={isLoading} active paragraph={{ rows: 2 }}>
               <div
                 className=" p-4 rounded h-[100px] w-[220px] shadow-custom  flex items-center justify-between text-white bg-red-600 cursor-pointer"
@@ -190,12 +190,12 @@ const Dashboard = () => {
                   <h1 className="text-2xl font-semibold ">
                     {declinedAdsCount}
                   </h1>
-                  <p className="text-sm">Declined Ads</p>
+                  <p className="text-sm">Declined Products</p>
                 </div>
               </div>
             </Skeleton>
 
-            {/* Closed Ads */}
+            {/* Closed Products */}
             <Skeleton loading={isLoading} active paragraph={{ rows: 2 }}>
               <div
                 className="p-4 rounded h-[100px] w-[220px] shadow-custom  flex items-center justify-between text-white bg-green-800 cursor-pointer"
@@ -204,17 +204,17 @@ const Dashboard = () => {
                 }}
               >
                 <h1 className="text-2xl font-semibold ">{closedAdsCount}</h1>
-                <p className="text-sm">Closed Ads</p>
+                <p className="text-sm">Closed Products</p>
               </div>
             </Skeleton>
           </div>
         </Card>
       </div>
 
-      {/* Ads Table */}
+      {/* Products Table */}
       <div className="mt-4">
         <Skeleton loading={isLoading} active>
-          <AdsTable Ads={filteredAds} />
+          <AdsTable Products={filteredAds} />
         </Skeleton>
       </div>
     </div>

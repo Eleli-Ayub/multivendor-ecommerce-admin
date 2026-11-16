@@ -13,7 +13,6 @@ import usePageTitle from '../../hooks/usePageTitle';
 
 const Profile = () => {
     const dispatch = useDispatch<AppDispatch>();
-    // const { isLoading } = useSelector((state: any) => state.AllAds);
     // const Ads = products;
     const { Seller, isLoading } = useSelector((state: any) => state.auth);
     const theSeller = Seller;

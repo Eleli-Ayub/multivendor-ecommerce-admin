@@ -5,13 +5,13 @@ export default {
         extend: {
             colors: {
                 'primary-orange': {
-                    DEFAULT: '#F75A0D',
+                    DEFAULT: '#637545',
                 },
                 'secondary-orange': {
-                    DEFAULT: '#F34508',
+                    DEFAULT: '#455230',
                 },
                 'tertiary-orange': {
-                    DEFAULT: '#D63505',
+                    DEFAULT: '#9BA685',
                 },
                 black: {
                     DEFAULT: '#000000',
@@ -20,11 +20,11 @@ export default {
                     main: '#3D362B',
                 },
                 green: {
-                    dark: '#3A5e27',
-                    light: '#859448',
+                    dark: '#455230',
+                    light: '#9BA685',
                 },
                 'gray-light': {
-                    DEFAULT: '#EEEEEE',
+                    DEFAULT: '#EBEBD8',
                 },
 
                 'white-100': {

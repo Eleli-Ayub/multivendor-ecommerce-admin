@@ -3,7 +3,7 @@ import { matchPath, useLocation } from 'react-router-dom';
 import { formatTitle } from '../hooks/usePageTitle';
 
 /**
- * Default tab title for each admin route. Detail pages (ad, main ad, user)
+ * Default tab title for each admin route. Detail pages (product, promoted product, user)
  * refine it with usePageTitle() once the record has loaded.
  * Order matters: the first matching pattern wins.
  */
@@ -11,16 +11,17 @@ const ROUTE_TITLES: Array<[pattern: string, title: string]> = [
     ['/', 'Dashboard'],
     ['/login', 'Log in'],
     ['/register', 'Register admin'],
-    ['/ads', 'Ads'],
-    ['/details/:id', 'Ad details'],
-    ['/main_ads', 'Main ads'],
-    ['/main/:id', 'Main ad'],
+    ['/products', 'Products'],
+    ['/details/:id', 'Product details'],
+    ['/promoted-products', 'Promoted products'],
+    ['/main/:id', 'Promoted product'],
+    ['/promoted/:id', 'Promoted product'],
     ['/users', 'Users'],
     ['/users/:id', 'User'],
     ['/all-users', 'All users'],
     ['/inquiries', 'Inquiries'],
     ['/categories', 'Categories'],
-    ['/categories/:id', 'Edit category'],
+    ['/categories/:id', 'Category view'],
     ['/new-category', 'New category'],
     ['/subcategories/:id', 'Edit subcategory'],
     ['/new-subcategory', 'New subcategory'],

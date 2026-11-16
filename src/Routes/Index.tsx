@@ -1,6 +1,6 @@
-import { Routes, Route } from 'react-router-dom';
+import { Navigate, Routes, Route } from 'react-router-dom';
 import Navbar from '../components/constants/navbar';
-import Ads from '../pages/Ads';
+import ProductsPage from '../pages/Ads';
 import Footer from '../components/constants/footer';
 import Users from '../pages/Users';
 import Categories from '../pages/Categories';
@@ -21,7 +21,7 @@ import InquiriesPage from '../pages/Inquiries';
 import MainAdPage from '../pages/Main';
 import DashboardPage from '../pages/dashboardPage';
 import EditSubcategoryPage from '../pages/EditSubcategories';
-import EditCategoryPage from '../pages/EditCategoryPage';
+import CategoryViewPage from '../pages/CategoryViewPage';
 import MarketplaceDashboard from '../pages/MarketplaceDashboard';
 import VendorsPage from '../pages/VendorsPage';
 import AdminProductsPage from '../pages/AdminProductsPage';
@@ -50,14 +50,8 @@ const Index = () => {
             <div className="id" id="root">
                 <RouteTitle />
                 <Routes>
-                    <Route
-                        path="/ads"
-                        element={
-                            <PrivateRoute>
-                                <Ads />
-                            </PrivateRoute>
-                        }
-                    />
+                    <Route path="/products" element={<PrivateRoute><ProductsPage /></PrivateRoute>} />
+                    <Route path="/ads" element={<Navigate replace to="/products" />} />
                     <Route
                         path="/users"
                         element={
@@ -74,14 +68,8 @@ const Index = () => {
                             </PrivateRoute>
                         }
                     />
-                    <Route
-                        path="/main_ads"
-                        element={
-                            <PrivateRoute>
-                                <MainAds />
-                            </PrivateRoute>
-                        }
-                    />
+                    <Route path="/promoted-products" element={<PrivateRoute><MainAds /></PrivateRoute>} />
+                    <Route path="/main_ads" element={<Navigate replace to="/promoted-products" />} />
                     <Route
                         path="/categories"
                         element={
@@ -110,7 +98,7 @@ const Index = () => {
                         path="/categories/:id"
                         element={
                             <PrivateRoute>
-                                <EditCategoryPage />
+                                <CategoryViewPage />
                             </PrivateRoute>
                         }
                     />
@@ -130,7 +118,6 @@ const Index = () => {
                             </PrivateRoute>
                         }
                     />
-                    NewCategory
                     <Route
                         path="/"
                         element={
@@ -175,6 +162,14 @@ const Index = () => {
                     />
                     <Route
                         path="/main/:id"
+                        element={
+                            <PrivateRoute>
+                                <MainAdPage />
+                            </PrivateRoute>
+                        }
+                    />
+                    <Route
+                        path="/promoted/:id"
                         element={
                             <PrivateRoute>
                                 <MainAdPage />

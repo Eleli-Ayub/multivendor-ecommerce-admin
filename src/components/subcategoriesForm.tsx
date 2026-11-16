@@ -5,20 +5,23 @@ import { toast } from 'react-toastify';
 import { setCategories } from '../Redux/slices/CategoriesSlice';
 import { setLoader } from '../Redux/slices/Loaderslice';
 import { createSubcategory } from '../Redux/Apis/subcategories.actions';
+import { useSearchParams } from 'react-router-dom';
 
 const SubcategoryForm: React.FC = () => {
     const dispatch = useDispatch();
     const categories = useSelector((state: any) => state.categories.categories);
+    const [searchParams] = useSearchParams();
+    const selectedCategory = searchParams.get('category') || '';
 
     const [formData, setFormData] = useState({
-        parentcategory: '',
+        parentcategory: selectedCategory,
         subcategoryname: '',
         subcategoryimage: 'myimage',
     });
 
     const resetForm = () => {
         setFormData({
-            parentcategory: '',
+            parentcategory: selectedCategory,
             subcategoryname: '',
             subcategoryimage: 'my image',
         });
@@ -66,14 +69,15 @@ const SubcategoryForm: React.FC = () => {
     };
 
     return (
-        <div className="flex justify-center h-screen bg-white py-10">
-            <div className="bg-white h-96 p-8 rounded-lg shadow-md w-full max-w-md">
-                <h2 className="text-2xl font-semibold mb-4">Create Subcategory</h2>
+        <div className="flex min-h-[calc(100vh-72px)] justify-center bg-[#f7f8f3] py-8">
+            <div className="admin-card h-fit w-full max-w-xl p-8">
+                <p className="text-sm font-medium text-[#9BA685]">Catalog management</p>
+                <h2 className="mt-1 text-2xl font-semibold text-[#27301d]">Create subcategory</h2>
                 <form onSubmit={handleSubmit} className="h-72">
                     <div className="mb-4">
                         <label
                             htmlFor="parentcategory"
-                            className="block text-gray-700 text-sm font-bold mb-2"
+                            className="mb-2 block text-sm font-semibold text-[#455230]"
                         >
                             Category Name:
                         </label>
@@ -82,7 +86,7 @@ const SubcategoryForm: React.FC = () => {
                             name="parentcategory"
                             value={formData.parentcategory}
                             onChange={handleInputChange}
-                            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-orange"
+                            className="w-full rounded-xl border border-[#dfe5d0] bg-white px-3 py-3 focus:border-[#637545] focus:outline-none"
                             required
                         >
                             <option value="">Select Category</option>
@@ -96,7 +100,7 @@ const SubcategoryForm: React.FC = () => {
                     <div className="mb-4">
                         <label
                             htmlFor="subcategoryname"
-                            className="block text-gray-700 text-sm font-bold mb-2"
+                            className="mb-2 block text-sm font-semibold text-[#455230]"
                         >
                             Subcategory Name:
                         </label>
@@ -106,7 +110,7 @@ const SubcategoryForm: React.FC = () => {
                             name="subcategoryname"
                             value={formData.subcategoryname}
                             onChange={handleInputChange}
-                            className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:border-primary-orange"
+                            className="w-full rounded-xl border border-[#dfe5d0] bg-white px-3 py-3 focus:border-[#637545] focus:outline-none"
                             placeholder="Enter Subcategory Name"
                             required
                         />
@@ -114,7 +118,7 @@ const SubcategoryForm: React.FC = () => {
                     <div className="flex justify-center mt-6">
                         <button
                             type="submit"
-                            className="bg-primary-orange px-4 py-2 text-white rounded-xl w-full hover:bg-secondary-orange focus:outline-none"
+                            className="w-full rounded-xl bg-[#637545] px-4 py-3 font-semibold text-white transition hover:bg-[#455230] focus:outline-none"
                         >
                             Create Subcategory
                         </button>

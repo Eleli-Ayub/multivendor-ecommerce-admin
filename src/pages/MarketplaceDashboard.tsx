@@ -55,7 +55,7 @@ const MarketplaceDashboard: React.FC = () => {
         { label: 'Total Orders', value: stats?.total_orders || 0, color: 'bg-indigo-500', icon: '🛒' },
         { label: 'Total Revenue', value: `KES ${(stats?.total_revenue || 0).toFixed(0)}`, color: 'bg-emerald-500', icon: '💰' },
         { label: 'Completed Orders', value: stats?.completed_orders || 0, color: 'bg-teal-500', icon: '✅' },
-        { label: 'Pending Orders', value: stats?.incomplete_orders || 0, color: 'bg-orange-500', icon: '⏳' },
+        { label: 'Pending Orders', value: stats?.incomplete_orders || 0, color: 'bg-primary-orange', icon: '⏳' },
     ];
 
     const chartOptions = {

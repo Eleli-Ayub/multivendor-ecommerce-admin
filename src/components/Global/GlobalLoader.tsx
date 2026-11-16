@@ -2,7 +2,7 @@ const GlobalLoader = () => {
     const loaderStyles = {
         width: '50px',
         height: '50px',
-        backgroundColor: '#ff3d00',
+        backgroundColor: '#637545',
         borderRadius: '50%',
         position: 'relative' as 'relative',
         boxShadow: '0 0 30px 4px rgba(0, 0, 0, 0.5) inset, 0 5px 12px rgba(0, 0, 0, 0.15)',

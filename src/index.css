@@ -3,12 +3,29 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Keep legacy utility names aligned with the olive product palette. */
+@layer utilities {
+  .bg-orange-100 { background-color: #f0f1e8 !important; }
+  .bg-orange-200 { background-color: #EBEBD8 !important; }
+  .bg-orange-300 { background-color: #dfe5d0 !important; }
+  .bg-orange-400 { background-color: #9BA685 !important; }
+  .bg-orange-500 { background-color: #637545 !important; }
+  .bg-orange-600, .bg-orange-700, .bg-orange-800 { background-color: #455230 !important; }
+  .text-orange-400, .text-orange-500, .text-orange-600 { color: #637545 !important; }
+  .text-orange-800 { color: #455230 !important; }
+  .hover\:bg-orange-700:hover { background-color: #455230 !important; }
+}
+
 * {
   padding: 0;
-  font-family: "Libre Baskerville", serif;
   font-family: "Poppins", sans-serif;
-  font-family: "Roboto", sans-serif;
-  /* font-family: "Roboto Slab", serif; */
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f7f8f3;
+  color: #27301d;
 }
 
 
@@ -75,7 +92,7 @@
 .loader {
   width: 40px;
   aspect-ratio: 1;
-  color: #f03355;
+  color: #637545;
   position: relative;
   background: radial-gradient(10px, currentColor 94%, #0000);
 }
@@ -185,7 +202,7 @@ td {
   }
 }
 .active {
-  border: 2px solid orange;
+  border: 2px solid #637545;
 }
 @media (max-width: 576px) {
   .main {
@@ -258,6 +275,34 @@ form {
 .my-body {
   width: 80vw;
   margin: 0 auto;
+}
+
+.admin-shell {
+  min-height: calc(100vh - 72px);
+  background: #f7f8f3;
+}
+
+.admin-content {
+  min-width: 0;
+  width: 100%;
+  padding: 28px;
+}
+
+.admin-card {
+  border: 1px solid #e2e6d9;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(69, 82, 48, 0.07);
+}
+
+.admin-muted {
+  color: #76816b;
+}
+
+@media screen and (max-width: 767px) {
+  .admin-content {
+    padding: 18px 14px;
+  }
 }
 
 @media screen and (max-width: 767px) {

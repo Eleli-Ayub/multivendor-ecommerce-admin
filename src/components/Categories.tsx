@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { FetchCategories } from "../Redux/Apis/category.actions";
 import { setCategories } from "../Redux/slices/CategoriesSlice";
 import { setLoader } from "../Redux/slices/Loaderslice";
+import { Add, CategoryOutlined } from "@mui/icons-material";
 
 const Categories = () => {
   const categories = useSelector((state: any) => state.categories.categories);
@@ -33,48 +34,50 @@ const Categories = () => {
       : 0;
     return acc;
   }, {});
+  const totalSubcategories = Object.values(subcategoryCounts || {}).reduce(
+    (sum: number, count: any) => sum + Number(count || 0),
+    0
+  );
 
   return (
-    <div className="flex flex-col mx-auto">
-      <div className="bg-gray-300 p-5">
-        <div className="flex justify-between items-center mb-4">
-          <h1 className="text-2xl font-semibold">Overview</h1>
-          <div className="flex gap-3 px-5">
-            <button
-              className="bg-primary-orange text-white px-2 rounded p-1"
-              onClick={() => navigate("/new-category")}
-            >
-              Add category
-            </button>
-            <button
-              className="bg-primary-orange text-white px-2 rounded p-1"
-              onClick={() => navigate("/new-subcategory")}
-            >
-              Add Sub-category
-            </button>
-          </div>
+    <div className="mx-auto flex max-w-7xl flex-col gap-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm font-medium text-[#9BA685]">Catalog management</p>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-[#27301d]">Categories</h1>
+          <p className="mt-2 text-sm text-[#76816b]">Organise the marketplace with clear, easy-to-browse collections.</p>
         </div>
-        <div className="flex gap-5 flex-wrap">
-          <div className="bg-gray-light p-4 rounded-xl h-32 w-44 flex flex-col items-center justify-center">
-            <h1 className="text-2xl font-semibold text-primary-orange">
-              {categories?.length}
-            </h1>
-            <p className="text-sm">Total Categories</p>
-          </div>
+        <button
+          type="button"
+          aria-label="Add category"
+          title="Add category"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-[#637545] text-white shadow-lg shadow-[#637545]/20 transition hover:bg-[#455230]"
+          onClick={() => navigate("/new-category")}
+        >
+          <Add />
+        </button>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <div className="admin-card flex items-center gap-4 p-5">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EBEBD8] text-[#637545]"><CategoryOutlined /></div>
+          <div><p className="text-2xl font-semibold text-[#455230]">{categories?.length || 0}</p><p className="text-sm text-[#76816b]">Total categories</p></div>
+        </div>
+        <div className="admin-card flex items-center gap-4 p-5">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#dfe5d0] text-[#455230]"><span className="text-xl font-semibold">{totalSubcategories}</span></div>
+          <div><p className="text-2xl font-semibold text-[#455230]">{totalSubcategories}</p><p className="text-sm text-[#76816b]">Total subcategories</p></div>
+        </div>
+        <div className="admin-card flex items-center gap-4 p-5">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f0f1e8] text-[#637545]"><span className="text-xl font-semibold">+</span></div>
+          <div><p className="text-sm font-semibold text-[#455230]">Quick add</p><p className="text-sm text-[#76816b]">Use the plus on a category to add a child.</p></div>
         </div>
       </div>
 
-      <div>
-        <div>
-          <h1>filters</h1>
-          {/* List of ads goes here */}
-        </div>
-        <CategoriesTable
-          categories={categories}
-          subcategoryCounts={subcategoryCounts}
-          getcategories={getCategories}
-        />
-      </div>
+      <CategoriesTable
+        categories={categories}
+        subcategoryCounts={subcategoryCounts}
+        getcategories={getCategories}
+      />
     </div>
   );
 };

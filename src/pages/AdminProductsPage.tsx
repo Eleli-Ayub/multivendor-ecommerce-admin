@@ -50,7 +50,7 @@ const AdminProductsPage: React.FC = () => {
 
     return (
         <div className="p-6">
-            <h1 className="text-2xl font-bold mb-6">Products / Ads ({total})</h1>
+            <h1 className="text-2xl font-bold mb-6">Products ({total})</h1>
 
             {loading ? (
                 <div className="flex justify-center py-20"><div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div></div>
@@ -70,7 +70,7 @@ const AdminProductsPage: React.FC = () => {
                             {products.map((product) => (
                                 <tr key={product.id} className="border-t hover:bg-gray-50">
                                     <td className="px-4 py-3">
-                                        <Link to={`/ads/${product.id}`} className="font-medium hover:text-blue-600">
+                                        <Link to={`/details/${product.id}`} className="font-medium hover:text-blue-600">
                                             {product.name}
                                         </Link>
                                         <div className="flex gap-1 mt-1">

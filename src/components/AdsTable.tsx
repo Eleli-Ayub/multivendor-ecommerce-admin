@@ -15,15 +15,16 @@ import { AppDispatch } from '../Redux/store';
 import { FetchProductsAsync } from '../Redux/slices/AdsSlice';
 import Loader from './constants/loader';
 
-type AdFormProps = {
-    Ads: any;
+type ProductTableProps = {
+    Products?: any;
+    Ads?: any;
 };
 
-const AdsTable: React.FC<AdFormProps> = ({ Ads }) => {
+const ProductsTable: React.FC<ProductTableProps> = ({ Products, Ads }) => {
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
-    const isLoading = useSelector((state: any) => state.AllAds.isLoading);
-    const products = Ads;
+    const isLoading = useSelector((state: any) => state.AllProducts.isLoading);
+    const products = Products || Ads || [];
     // console.log(products);
 
     const approveProduct = async (id: any) => {
@@ -264,4 +265,4 @@ const AdsTable: React.FC<AdFormProps> = ({ Ads }) => {
     );
 };
 
-export default AdsTable;
+export default ProductsTable;

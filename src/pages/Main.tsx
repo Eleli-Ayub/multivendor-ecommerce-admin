@@ -51,7 +51,7 @@ const MainAdPage: React.FC = () => {
                 className="h-full w-full object-cover object-top"
               />
             </div>
-            <h1>Name: {ad.adname}</h1>
+            <h1>Product: {ad.adname}</h1>
             <h1>Category: {ad.adcategory}</h1>
           </div>
         </div>

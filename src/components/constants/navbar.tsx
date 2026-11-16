@@ -126,9 +126,9 @@ const Navbar: React.FC = () => {
                         <div className="flex items-center gap-3">
                             <IconButton
                                 sx={{
-                                    color: "#DC5F00",
-                                    backgroundColor: "#eee",
-                                    "&:hover": { backgroundColor: "#e5e5e5" },
+                                    color: "#637545",
+                                    backgroundColor: "#EBEBD8",
+                                    "&:hover": { backgroundColor: "#dfe5d0" },
                                 }}
                                 onClick={() => navigate("/messages")}
                             >
@@ -137,9 +137,9 @@ const Navbar: React.FC = () => {
 
                             <IconButton
                                 sx={{
-                                    color: "#DC5F00",
-                                    backgroundColor: "#eee",
-                                    "&:hover": { backgroundColor: "#e5e5e5" },
+                                    color: "#637545",
+                                    backgroundColor: "#EBEBD8",
+                                    "&:hover": { backgroundColor: "#dfe5d0" },
                                 }}
                                 onClick={() => navigate("/notifications")}
                             >

@@ -164,7 +164,7 @@ const Adverts = () => {
           <Visibility
             className="text-primary-orange"
             onClick={() => {
-              navigate(`/main/${record.advertid}`), console.log(text);
+              navigate(`/promoted/${record.advertid}`), console.log(text);
             }}
           />
           <Edit
@@ -181,13 +181,13 @@ const Adverts = () => {
   return (
     <Card>
       <div>
-        <h2 className="text-base font-semibold text-center"> Adverts</h2>
+        <h2 className="text-base font-semibold text-center">Promoted products</h2>
         <div className="flex flex-col">
           <button
             className="bg-primary-orange w-[200px] hover:bg-secondary-orange px-4 py-3 rounded text-white"
             onClick={() => settoggle(!toggle)}
           >
-            Create Main Ad
+            Create promoted product
           </button>
 
           {toggle && <AdvertModal settoggle={settoggle} />}

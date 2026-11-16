@@ -3,14 +3,14 @@ import AuthReducer from "./slices/AuthSlice";
 import { LoaderSlice } from "./slices/Loaderslice";
 import CategoryReducer from "./slices/CategoriesSlice";
 import { useDispatch } from "react-redux";
-import AdsReducer from "./slices/AdsSlice";
+import ProductsReducer from "./slices/AdsSlice";
 
 const store = configureStore({
     reducer: {
         auth: AuthReducer,
         loaders: LoaderSlice.reducer,
         categories: CategoryReducer,
-        AllAds: AdsReducer,
+        AllProducts: ProductsReducer,
     },
     middleware: (getDefaultMiddleware) => getDefaultMiddleware(),
     devTools: true,

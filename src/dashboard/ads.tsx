@@ -12,16 +12,16 @@ import ReactApexChart from 'react-apexcharts';
 import PieChart from '../components/Global/pie';
 
 const AdsDashboard: React.FC = () => {
-    const Ads = useSelector((state: any) => state.AllAds.Ads);
-    const isLoading = useSelector((state: any) => state.AllAds.isLoading);
+    const Products = useSelector((state: any) => state.AllProducts.Products);
+    const isLoading = useSelector((state: any) => state.AllProducts.isLoading);
 
-    const ads = Ads || [];
-    const totalAdsCount = ads?.length;
-    const approvedAdsCount = ads?.filter((ad: any) => ad.isapproved)?.length;
-    const pendingAdsCount = ads?.filter((ad: any) => !ad.isapproved)?.length;
-    const activeAdsCount = ads?.filter((ad: any) => ad.isactive)?.length;
-    const deactivatedAdsCount = ads?.filter((ad: any) => !ad.isactive)?.length;
-    const closedAdsCount = ads?.filter((ad: any) => !ad.isactive)?.length;
+    const products = Products || [];
+    const totalAdsCount = products?.length;
+    const approvedAdsCount = products?.filter((product: any) => product.isapproved)?.length;
+    const pendingAdsCount = products?.filter((product: any) => !product.isapproved)?.length;
+    const activeAdsCount = products?.filter((product: any) => product.isactive)?.length;
+    const deactivatedAdsCount = products?.filter((product: any) => !product.isactive)?.length;
+    const closedAdsCount = products?.filter((product: any) => !product.isactive)?.length;
 
     const percentageTotalAds = Math.round((totalAdsCount / totalAdsCount) * 100);
     const percentageApprovedAds = Math.round((approvedAdsCount / totalAdsCount) * 100);
@@ -30,7 +30,7 @@ const AdsDashboard: React.FC = () => {
     const percentageDeactivatedAds = Math.round((deactivatedAdsCount / totalAdsCount) * 100);
     const percentageClosedAds = Math.round((closedAdsCount / totalAdsCount) * 100);
 
-    const [, setFilteredAds] = useState(ads);
+    const [, setFilteredAds] = useState(products);
     const dispatch = useDispatch<AppDispatch>();
 
     useEffect(() => {
@@ -38,8 +38,8 @@ const AdsDashboard: React.FC = () => {
     }, [dispatch]);
 
     useEffect(() => {
-        setFilteredAds(ads);
-    }, [ads]);
+        setFilteredAds(products);
+    }, [products]);
 
     const TotalRevenueSeries = [
         {
@@ -61,7 +61,7 @@ const AdsDashboard: React.FC = () => {
                 show: false,
             },
         },
-        colors: ['#475BE8', '#CFC8FF'],
+        colors: ['#637545', '#dfe5d0'],
         plotOptions: {
             bar: {
                 borderRadius: 4,
@@ -84,7 +84,7 @@ const AdsDashboard: React.FC = () => {
         },
         yaxis: {
             title: {
-                text: 'Ads Percentage',
+                text: 'Products Percentage',
             },
             max: 100,
         },
@@ -121,7 +121,7 @@ const AdsDashboard: React.FC = () => {
                                     bgcolor="#fcfcfc"
                                 >
                                     <Typography fontWeight={400} color="#11142">
-                                        Total Ads
+                                        Total Products
                                     </Typography>
                                     <Stack my={'20px'} direction="row" gap={4} flexWrap="wrap">
                                         <Typography fontWeight={700} fontSize="28px" color="#222">
@@ -152,34 +152,34 @@ const AdsDashboard: React.FC = () => {
                 <Card className="w-full lg:w-1/2 ">
                     <Skeleton loading={isLoading} active>
                         <Box>
-                            <Typography fontSize={'25'} fontWeight={700} color="#11142d">
-                                Ads Overview
+                                <Typography fontSize={'25'} fontWeight={700} color="#11142d">
+                                Products Overview
                             </Typography>
                             <Box mt="20px" display={'flex'} flexWrap="wrap" gap={4}>
                                 <PieChart
-                                    title="Approved Ads"
+                                    title="Approved Products"
                                     value={approvedAdsCount}
                                     series={[percentageApprovedAds, 100 - percentageApprovedAds]}
-                                    colors={['#475be8', '#e4e8ef']}
+                                    colors={['#637545', '#e4e8ef']}
                                 />
 
                                 <PieChart
-                                    title="Pending Ads"
+                                    title="Pending Products"
                                     value={pendingAdsCount}
                                     series={[percentagePendingAds, 100 - percentagePendingAds]}
-                                    colors={['#475be8', '#e4e8ef']}
+                                    colors={['#637545', '#e4e8ef']}
                                 />
                                 <PieChart
-                                    title="Declined Ads"
+                                    title="Declined Products"
                                     value={closedAdsCount}
                                     series={[percentageClosedAds, 100 - percentageClosedAds]}
-                                    colors={['#276be8', '#e7e6ef']}
+                                    colors={['#455230', '#e7e6ef']}
                                 />
                                 <PieChart
-                                    title="Active Ads"
+                                    title="Active Products"
                                     value={activeAdsCount}
                                     series={[percentageActiveAds, 100 - percentageActiveAds]}
-                                    colors={['#475be8', '#e4e8ef']}
+                                    colors={['#637545', '#e4e8ef']}
                                 />
                             </Box>
                         </Box>
@@ -189,24 +189,24 @@ const AdsDashboard: React.FC = () => {
 
             <div className="flex gap-2 flex-wrap lg:flex-nowrap">
                 <Card className="w-full lg:w-1/2 h-[300px] overflow-y-auto no-scrollbar">
-                    <h1 className="capitalize font-semibold text-center">Recent ads</h1>
+                    <h1 className="capitalize font-semibold text-center">Recent products</h1>
                     <Skeleton loading={isLoading} active>
-                        <AdsTable Ads={Ads.slice(0, 3)} />
+                        <AdsTable Products={Products.slice(0, 3)} />
                     </Skeleton>
                 </Card>
                 <Card className="w-full lg:w-1/2 h-[300px] overflow-y-auto no-scrollbar ">
-                    <h1 className="capitalize font-semibold text-center">Recent Premium Ads</h1>
+                    <h1 className="capitalize font-semibold text-center">Recent promoted products</h1>
                     <Skeleton loading={isLoading} active>
                         <div className="w-full flex flex-col gap-2 p-[5px]">
-                            {ads.map((ad: any) => (
+                            {products.map((product: any) => (
                                 <div className=" bg-white gap-2 w-full h-[100px] rounded-[8px] price flex items-center">
                                     <img
-                                        src={ad?.mainimage}
+                                        src={product?.mainimage}
                                         alt=""
                                         className="w-1/3 h-[98%] object-cover object-top  rounded-[8px]"
                                     />
                                     <p className="text-base font-semibold line-clamp-1">
-                                        {ad?.productname}
+                                        {product?.productname}
                                     </p>
                                 </div>
                             ))}

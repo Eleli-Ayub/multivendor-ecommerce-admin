@@ -67,7 +67,7 @@ const UsersDashboard: React.FC = () => {
                 show: false,
             },
         },
-        colors: ['#475BE8', '#CFC8FF'],
+        colors: ['#637545', '#dfe5d0'],
         plotOptions: {
             bar: {
                 borderRadius: 4,
@@ -163,7 +163,7 @@ const UsersDashboard: React.FC = () => {
                 </Card>
 
                 <Card className="w-full lg:w-1/2  h-[400px] overflow-y-auto no-scrollbar ">
-                    <h1 className="capitalize font-semibold text-center">Recent Premium Ads</h1>
+                    <h1 className="capitalize font-semibold text-center">Recent promoted products</h1>
                     <Skeleton loading={isLoading} active>
                         <div className="w-full flex flex-col gap-2">
                             {users?.map((user: any) => (

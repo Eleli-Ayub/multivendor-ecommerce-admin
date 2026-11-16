@@ -78,7 +78,7 @@ const AdvertsModal: React.FC<AppProps> = ({ settoggle }) => {
 
       await dispatch(await createMainAd(formData));
 
-      toast.success("Ad created successfully");
+      toast.success("Promoted product created successfully");
 
       // Reset form data and close modal
       setFormData({
@@ -128,7 +128,7 @@ const AdvertsModal: React.FC<AppProps> = ({ settoggle }) => {
             className="block text-gray-700 text-sm font-bold mb-2"
             htmlFor="adname"
           >
-            Ad name
+            Product name
           </label>
           <input
             className="appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
@@ -137,7 +137,7 @@ const AdvertsModal: React.FC<AppProps> = ({ settoggle }) => {
             type="text"
             value={formData.adname}
             onChange={handleInputChange}
-            placeholder="Enter your ad name"
+            placeholder="Enter product name"
           />
         </div>
         <div className="mb-4">
@@ -172,7 +172,7 @@ const AdvertsModal: React.FC<AppProps> = ({ settoggle }) => {
             className="bg-primary-orange hover:bg-secondary-orange text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
             type="submit"
           >
-            Create Ad
+            Create promoted product
           </button>
           <button
             className="hover:bg-primary-orange bg-secondary-orange text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"

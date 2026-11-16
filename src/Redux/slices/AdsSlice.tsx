@@ -10,20 +10,20 @@ import {
 } from './action.ads';
 
 interface ProductsState {
-    Ads: ProductData[];
+    Products: ProductData[];
     isLoading: boolean;
     SearchResults: ProductData[];
     searchStatus: 'idle' | 'pending' | 'fulfilled' | 'rejected';
 }
 
 const initialState: ProductsState = {
-    Ads: [],
+    Products: [],
     isLoading: false,
     SearchResults: [],
     searchStatus: 'idle',
 };
 
-export const FetchProductsAsync = createAsyncThunk('ads/fetchproductsasync', async () => {
+export const FetchProductsAsync = createAsyncThunk('products/fetchproductsasync', async () => {
     try {
         const response = await getProducts();
         return response.data.Data;
@@ -33,7 +33,7 @@ export const FetchProductsAsync = createAsyncThunk('ads/fetchproductsasync', asy
     }
 });
 
-export const SearchingProduct = createAsyncThunk('ad/searchproduct', async (param: any) => {
+export const SearchingProduct = createAsyncThunk('products/searchproduct', async (param: any) => {
     try {
         const response = await searchOurProducts(param);
         console.log(param);
@@ -46,7 +46,7 @@ export const SearchingProduct = createAsyncThunk('ad/searchproduct', async (para
     }
 });
 
-export const FetchSellerProducts = createAsyncThunk('ads/fetchsellerproducts', async (id: any) => {
+export const FetchSellerProducts = createAsyncThunk('products/fetchsellerproducts', async (id: any) => {
     try {
         const response = await fetchSellersProduct(id);
         // console.log(response);
@@ -58,7 +58,7 @@ export const FetchSellerProducts = createAsyncThunk('ads/fetchsellerproducts', a
 });
 
 export const FetchLoggedUsersProducts = createAsyncThunk(
-    'ads/fetchloggedusersproducts',
+    'products/fetchloggedusersproducts',
     async (id: any) => {
         try {
             const response = await fetchLoggedUsersProducts(id);
@@ -75,8 +75,8 @@ const productsSlice = createSlice({
     name: 'products', // Renamed the slice to "products" (lowercase)
     initialState,
     reducers: {
-        setAds: (state, action) => {
-            state.Ads = action.payload;
+        setProducts: (state, action) => {
+            state.Products = action.payload;
         },
         setSearchResults: (state, action) => {
             state.SearchResults = action.payload;
@@ -89,7 +89,7 @@ const productsSlice = createSlice({
             })
             .addCase(FetchProductsAsync.fulfilled, (state, action) => {
                 state.isLoading = false;
-                state.Ads = action.payload;
+                state.Products = action.payload;
             })
             .addCase(FetchProductsAsync.rejected, (state, action) => {
                 state.isLoading = false;
@@ -116,7 +116,7 @@ const productsSlice = createSlice({
             })
             .addCase(FetchSellerProducts.fulfilled, (state, action) => {
                 state.isLoading = false;
-                state.Ads = action.payload;
+                state.Products = action.payload;
             })
             .addCase(FetchSellerProducts.rejected, (state) => {
                 state.isLoading = false;
@@ -128,7 +128,7 @@ const productsSlice = createSlice({
             })
             .addCase(FetchLoggedUsersProducts.fulfilled, (state, action) => {
                 state.isLoading = false;
-                state.Ads = action.payload;
+                state.Products = action.payload;
             })
             .addCase(FetchLoggedUsersProducts.rejected, (state) => {
                 state.isLoading = false;
@@ -137,6 +137,6 @@ const productsSlice = createSlice({
     },
 });
 
-export const { setAds, setSearchResults } = productsSlice.actions;
+export const { setProducts, setSearchResults } = productsSlice.actions;
 
 export default productsSlice.reducer;

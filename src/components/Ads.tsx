@@ -6,43 +6,43 @@ import AdsTable from './AdsTable';
 import { FetchProductsAsync } from '../Redux/slices/AdsSlice';
 import { AppDispatch } from '../Redux/store';
 
-const Ads = () => {
-    const { Ads, isLoading } = useSelector((state: any) => state.AllAds);
-    const ads = Ads;
+const Products = () => {
+    const { Products, isLoading } = useSelector((state: any) => state.AllProducts);
+    const products = Products || [];
     const dispatch = useDispatch<AppDispatch>();
 
     useEffect(() => {
         dispatch(FetchProductsAsync());
     }, [dispatch]);
 
-    const [filteredAds, setFilteredAds] = useState(ads);
+    const [filteredProducts, setFilteredProducts] = useState(products);
 
     useEffect(() => {
-        setFilteredAds(ads);
-    }, [ads]);
+        setFilteredProducts(products);
+    }, [products]);
 
-    const calculatePercentage = (count: any) => (count.length / ads.length) * 100;
+    const calculatePercentage = (count: any) => (products.length ? (count.length / products.length) * 100 : 0);
 
     const stats = [
-        { name: 'Total', data: ads, color: 'primary-orange' },
+        { name: 'Total', data: products, color: 'primary-orange' },
         {
             name: 'Approved',
-            data: ads?.filter((ad: any) => ad.isapproved),
+            data: products.filter((product: any) => product.isapproved),
             color: 'green-500',
         },
         {
             name: 'Pending',
-            data: ads?.filter((ad: any) => !ad.isapproved),
+            data: products.filter((product: any) => !product.isapproved),
             color: 'orange-400',
         },
         {
             name: 'Declined',
-            data: ads?.filter((ad: any) => !ad.isActive),
+            data: products.filter((product: any) => !product.isactive),
             color: 'red-600',
         },
         {
             name: 'Closed',
-            data: ads?.filter((ad: any) => !ad.isactive),
+            data: products.filter((product: any) => !product.isactive),
             color: 'green-800',
         },
     ];
@@ -53,7 +53,7 @@ const Ads = () => {
                 <div className="w-full lg:w-1/2 h-auto">
                     <Card className="rounded-[20px] shadow-sm bg-white mb-4 h-full">
                         <Skeleton loading={isLoading} active>
-                            <h1 className="text-2xl font-semibold text-center">Ad's Stats</h1>
+                            <h1 className="text-2xl font-semibold text-center">Product stats</h1>
                             <div className="flex flex-col flex-wrap justify-center gap-6 p-5">
                                 {stats.map(({ name, data, color }) => (
                                     <div key={name} className="w-full ">
@@ -84,7 +84,7 @@ const Ads = () => {
                                         key={name}
                                         className={`p-4 rounded shadow-custom flex items-center justify-between bg-${color} text-white cursor-pointer`}
                                         style={{ minWidth: '220px', height: '100px' }}
-                                        onClick={() => setFilteredAds(data)}
+                                        onClick={() => setFilteredProducts(data)}
                                     >
                                         {name === 'Total' && <LibraryAdd />}
                                         {name === 'Approved' && <CheckOutlined />}
@@ -94,7 +94,7 @@ const Ads = () => {
                                             <h1 className="text-2xl font-semibold">
                                                 {data.length}
                                             </h1>
-                                            <p className="text-sm">{name} Ads</p>
+                                            <p className="text-sm">{name} products</p>
                                         </div>
                                     </div>
                                 ))}
@@ -107,7 +107,7 @@ const Ads = () => {
             <div className="mt-4">
                 <Card>
                     <Skeleton loading={isLoading} active>
-                        <AdsTable Ads={filteredAds} />
+                        <AdsTable Products={filteredProducts} />
                     </Skeleton>
                 </Card>
             </div>
@@ -115,4 +115,4 @@ const Ads = () => {
     );
 };
 
-export default Ads;
+export default Products;
